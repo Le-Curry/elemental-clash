@@ -1,0 +1,6 @@
+{
+  "name": "Elemental Clash",
+  "description": "Elemental Clash fighting game preview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
