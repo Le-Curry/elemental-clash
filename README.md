@@ -2,6 +2,8 @@
 
 A fast-paced, self-contained browser fighting arena game with procedural Web Audio, switchable 2D/3D visuals, and zero external audio assets.
 
+[**Play Online**](https://elemental-clash-jade.vercel.app) · [**Download Latest Release**](https://github.com/Le-Curry/elemental-clash/releases/latest) · [**All Releases**](https://github.com/Le-Curry/elemental-clash/releases)
+
 ## Features
 - **8 Elemental Fighters & 7 Arenas:** Distinct stats, passives, special skills, and ultimates across stages including Dojo Arena and Sky Temple.
 - **Game Modes:**
@@ -9,6 +11,7 @@ A fast-paced, self-contained browser fighting arena game with procedural Web Aud
   - **2 Player Versus** — Local two-player fights on one keyboard or gamepad.
   - **Training Mode** — Infinite HP/energy toggles, dummy behaviors (`IDLE`, `AUTO-BLOCK`, `JUMP`, `CPU`), combo/damage stats, instant position reset, and an optional hitbox/hurtbox overlay.
 - **Switchable Visuals:** Toggle between **2D Classic** (skeletal animation & dynamic lighting) and **3D Models** directly in Settings.
+- **Mobile & Fullscreen Ready:** Responsive layouts for desktop and mobile, customizable multi-touch controls, fullscreen toggle, and **Add to Home Screen** support.
 - **Controls & Accessibility:**
   - Responsive input buffer and in-game **Move List**.
   - Custom keyboard rebinding, gamepad support, and adjustable mobile touch controls.
@@ -17,15 +20,20 @@ A fast-paced, self-contained browser fighting arena game with procedural Web Aud
 
 ## How to Play
 
-### Option 1: Standalone (Recommended)
-1. Download **`Elemental-Clash-v1.0.0.html`** from the [Releases](https://github.com/Le-Curry/elemental-clash/releases) page (or use `public/assets/aistudio/elemental_clash_8f8b9980.html`).
-2. Open it directly in any modern browser—no installation required.
+### Option 1: Play Online (Recommended)
+Open [elemental-clash-jade.vercel.app](https://elemental-clash-jade.vercel.app) directly in any modern desktop or mobile browser—no installation required. On mobile, use the **Fullscreen** button or **Add to Home Screen** for the best experience.
 
-### Option 2: Run the Project Locally (Vite)
+### Option 2: Download Standalone (Offline)
+1. Open the [Latest Release](https://github.com/Le-Curry/elemental-clash/releases/latest) page (this always points to the newest version).
+2. Under **Assets**, download the `Elemental-Clash-*.html` file.
+3. Open it directly in any modern web browser—no installation required.
+
+### Option 3: Run the Project Locally (Vite)
 ```bash
 npm install
 npm run dev
 ```
+
 ## Default Controls (Player 1)
 | Action | Key |
 | :--- | :--- |
@@ -41,4 +49,4 @@ npm run dev
 *(Controls can be viewed and remapped in-game under **Settings**, and **2P Versus** supports local multiplayer on the same keyboard or with a gamepad.)*
 
 ## Changelog & Versioning
-See [Releases](https://github.com/Le-Curry/elemental-clash/releases) for full release notes and downloadable builds.
+See the [Latest Release](https://github.com/Le-Curry/elemental-clash/releases/latest) for the newest updates, or browse [All Releases](https://github.com/Le-Curry/elemental-clash/releases) for full version history and older builds.
