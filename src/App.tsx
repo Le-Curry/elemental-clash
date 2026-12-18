@@ -8,7 +8,8 @@ export default function App() {
     <iframe
       src="/assets/aistudio/elemental_clash_8f8b9980.html"
       title="Elemental Clash"
-      className="block h-screen w-screen border-0"
+      className="game-frame"
+      allow="fullscreen; autoplay"
     />
   );
 }
