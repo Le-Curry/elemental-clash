@@ -17,6 +17,14 @@ body,
   -webkit-touch-callout: none;
 }
 
+html:fullscreen,
+html:-webkit-full-screen,
+:fullscreen {
+  width: 100%;
+  height: 100%;
+  background: #07080f;
+}
+
 .game-frame {
   display: block;
   width: 100%;

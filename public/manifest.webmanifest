@@ -1,0 +1,20 @@
+{
+  "name": "Elemental Clash",
+  "short_name": "Elemental Clash",
+  "description": "Fast-paced elemental fighting arena with 3D-rendered fighters, specials, and ultimates.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#07080f",
+  "theme_color": "#0d111d",
+  "categories": ["games"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

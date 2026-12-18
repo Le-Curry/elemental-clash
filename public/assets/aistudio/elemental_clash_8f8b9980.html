@@ -1,4 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elemental Clash</title>
+<meta name="theme-color" content="#0d111d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Elemental Clash">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/icon.svg"><link rel="apple-touch-icon" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@500;600;700&display=swap">
@@ -7,6 +9,7 @@
   --f1:"Russo One",Impact,"Arial Black",sans-serif;--f2:Rajdhani,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;-webkit-touch-callout:none}
+html:fullscreen,html:-webkit-full-screen,:fullscreen{width:100%;height:100%;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font-family:var(--f2);font-weight:600;overflow:hidden;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none;-webkit-touch-callout:none}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
@@ -27,10 +30,16 @@ h1,h2,h3,h4{font-family:var(--f1);font-weight:400;margin:0;letter-spacing:.04em}
 .btn.pri{background:linear-gradient(180deg,#ff7a3a,#d63a14);border-color:#ffc09a}
 .btn.pri:hover,.btn.pri:focus-visible{background:linear-gradient(180deg,#ffa05a,#ff5a36)}
 .btn:disabled{opacity:.4;pointer-events:none}
-.topbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .topbar .grow{flex:1;min-width:0}
 .topbar h2{font-size:clamp(1.2rem,3.2vw,2rem);text-shadow:0 0 18px rgba(255,120,60,.55)}
 .topbar p{margin:2px 0 0;color:var(--mut);font-size:1rem;letter-spacing:.06em}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex:none}
+.fs-btn{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:10px;border:1px solid var(--line);background:rgba(12,16,30,.72);color:var(--ink);transition:transform .12s,background .12s,border-color .12s,color .12s;touch-action:manipulation;backdrop-filter:blur(4px);flex:none}
+.fs-btn svg{width:20px;height:20px;display:block;pointer-events:none}
+.fs-btn:hover,.fs-btn:focus-visible{border-color:#fff;background:rgba(255,120,60,.28);color:#fff;transform:scale(1.04);outline:0}
+.fs-btn.on{border-color:var(--cy);color:var(--cy);background:rgba(24,52,78,.58)}
+.fs-corner{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:5}
 
 /* ---------- main menu ---------- */
 #s-menu{align-items:center;justify-content:center;text-align:center;gap:clamp(14px,3.5vh,34px)}
@@ -139,7 +148,12 @@ input[type=range]{width:min(260px,52vw);accent-color:#ff6a2e;height:28px}
 #movelist h4{color:var(--gold);margin-bottom:8px;font-size:.95rem}
 .ml-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;font-size:.98rem}.ml-grid div{display:flex;gap:9px;align-items:center}.ml-grid em{color:var(--mut);font-style:normal;font-size:.85rem}
 #pauseBtn{position:fixed;z-index:15;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;background:rgba(8,10,20,.72);border:1px solid rgba(255,255,255,.32);font-family:var(--f1);font-size:1rem;display:grid;place-items:center;top:8px;left:50%;transform:translateX(-50%);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;backdrop-filter:blur(4px)}
-body.tmode #pauseBtn{background:rgba(8,10,20,.8);border-color:rgba(255,255,255,.42)}
+body.tmode #pauseBtn,body.tmode #fsBtn{background:rgba(8,10,20,.8);border-color:rgba(255,255,255,.42)}
+#fsBtn{position:fixed;z-index:15;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;background:rgba(8,10,20,.72);border:1px solid rgba(255,255,255,.32);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#fsBtn svg{width:19px;height:19px}
+#fs-toast{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:10px;background:rgba(8,11,22,.94);border:1px solid rgba(70,224,255,.55);border-radius:10px;padding:7px 10px 7px 14px;color:var(--ink);font-size:.9rem;letter-spacing:.03em;box-shadow:0 8px 26px rgba(0,0,0,.72);max-width:min(540px,calc(100vw - 24px));backdrop-filter:blur(8px);pointer-events:auto}
+#fs-toast span{line-height:1.25}
+#fs-toast-close{min-width:36px;min-height:36px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.1);color:var(--cy);font-family:var(--f1);font-size:.95rem;flex:none}
 #rotate-toast{position:fixed;left:50%;transform:translateX(-50%);z-index:16;display:flex;align-items:center;gap:10px;background:rgba(8,11,22,.9);border:1px solid rgba(255,210,94,.55);border-radius:10px;padding:6px 10px 6px 14px;color:var(--ink);font-size:.9rem;letter-spacing:.04em;box-shadow:0 6px 22px rgba(0,0,0,.65);max-width:calc(100vw - 24px);backdrop-filter:blur(6px);pointer-events:auto}
 #rotate-toast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rotate-close{min-width:34px;min-height:34px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.1);color:var(--gold);font-family:var(--f1);font-size:.95rem;flex:none}
@@ -188,6 +202,7 @@ body.touch-dev .tr-kbd,body.tmode .tr-kbd{display:none}
 #hud{--u:1;font-size:max(11px,calc(16px*var(--u)))}
 .hud-top{position:absolute;left:max(12px,calc(22px*var(--u)),env(safe-area-inset-left,0px));right:max(12px,calc(22px*var(--u)),env(safe-area-inset-right,0px));top:max(6px,calc(14px*var(--u)),env(safe-area-inset-top,0px));display:grid;grid-template-columns:1fr max(54px,calc(92px*var(--u))) 1fr;gap:max(8px,calc(14px*var(--u)));align-items:start}
 body.tmode:not(.portrait) .hud-top.p-edge{right:max(62px,calc(env(safe-area-inset-right,0px) + 54px))}
+body.tmode:not(.portrait) .hud-top.p-edge2{right:max(114px,calc(env(safe-area-inset-right,0px) + 106px))}
 .hp-side{display:flex;flex-direction:column;gap:max(3px,calc(5px*var(--u)));min-width:0}
 .who{display:flex;align-items:center;gap:max(6px,calc(10px*var(--u)))}#hp2 .who{flex-direction:row-reverse;text-align:right}
 .who canvas{width:max(32px,calc(52px*var(--u)));height:max(36px,calc(58px*var(--u)));border:2px solid var(--c);flex:none;background:#000}
@@ -288,6 +303,7 @@ body.portrait #touch{top:auto;height:calc(100% - 56.25vw)}
 }
 @media (max-height:520px) and (orientation:landscape){
   .screen{padding:max(8px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+  .fs-corner{top:max(8px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px))}
   .topbar{margin-bottom:6px;gap:8px}.topbar h2{font-size:clamp(1rem,2.6vw,1.45rem)}.topbar p{display:none}.topbar .btn{padding:.42em .9em;font-size:.82rem}
   .logo small{font-size:.7rem;margin-bottom:4px}.logo h1{font-size:clamp(1.8rem,11vh,3.4rem)}#s-menu{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px 28px}.menu-btns{width:min(250px,42vw);gap:5px}.menu-btns .btn{padding:.42em .9em;font-size:.88rem}.hint{flex-basis:100%;font-size:.82rem}
   #s-select{gap:6px;overflow:hidden}
@@ -321,11 +337,14 @@ body.reduce-flash .hpb.crit .fill,body.reduce-flash .ultb.ready,body.reduce-flas
   <div id="announce"></div>
   <div id="banners"></div>
   <button id="pauseBtn" class="nav" hidden aria-label="Pause">II</button>
+  <button id="fsBtn" class="fs-btn" hidden type="button" data-fs-btn aria-label="Enter fullscreen" title="Enter fullscreen"></button>
+  <div id="fs-toast" hidden role="status" aria-live="polite"><span id="fs-toast-msg"></span><button id="fs-toast-close" type="button" aria-label="Dismiss">✕</button></div>
   <div id="rotate-toast" hidden role="status" aria-live="polite"><span>Rotate to landscape for best experience</span><button id="rotate-close" type="button" aria-label="Dismiss">✕</button></div>
   <div id="touch" hidden></div>
 
   <!-- MAIN MENU -->
   <section class="screen" id="s-menu">
+    <button class="fs-btn fs-corner nav" type="button" data-fs-btn aria-label="Enter fullscreen" title="Enter fullscreen"></button>
     <div class="logo"><small>FIGHTING ARENA</small><h1>ELEMENTAL</h1><h1>CLASH</h1></div>
     <div class="menu-btns">
       <button class="btn pri nav" id="btn-cpu">Play vs CPU</button>
@@ -339,7 +358,7 @@ body.reduce-flash .hpb.crit .fill,body.reduce-flash .ultb.ready,body.reduce-flas
 
   <!-- CHARACTER SELECT -->
   <section class="screen" id="s-select" hidden>
-    <div class="topbar"><button class="btn nav" id="sel-back">‹ Back</button><div class="grow"><h2 id="sel-title">CHOOSE YOUR FIGHTER</h2><p id="sel-sub"></p></div><button class="btn sm nav" id="sel-moves">Move List</button></div>
+    <div class="topbar"><button class="btn nav" id="sel-back">‹ Back</button><div class="grow"><h2 id="sel-title">CHOOSE YOUR FIGHTER</h2><p id="sel-sub"></p></div><div class="topbar-actions"><button class="btn sm nav" id="sel-moves">Move List</button><button class="fs-btn nav" type="button" data-fs-btn aria-label="Enter fullscreen" title="Enter fullscreen"></button></div></div>
     <div class="sel-main">
       <div class="panel active empty" id="panel-1"><span class="pl">PLAYER</span><canvas class="pv" id="prev-1" width="420" height="320"></canvas><div class="pname">—</div><div class="ptitle"></div><div class="pbody"></div></div>
       <div class="cwrap"><div id="cgrid"></div></div>
@@ -349,7 +368,7 @@ body.reduce-flash .hpb.crit .fill,body.reduce-flash .ultb.ready,body.reduce-flas
 
   <!-- ARENA SELECT -->
   <section class="screen" id="s-arena" hidden>
-    <div class="topbar"><button class="btn nav" id="arena-back">‹ Back</button><div class="grow"><h2>CHOOSE YOUR ARENA</h2><p>Each stage has its own lighting, hazards and music</p></div></div>
+    <div class="topbar"><button class="btn nav" id="arena-back">‹ Back</button><div class="grow"><h2>CHOOSE YOUR ARENA</h2><p>Each stage has its own lighting, hazards and music</p></div><div class="topbar-actions"><button class="fs-btn nav" type="button" data-fs-btn aria-label="Enter fullscreen" title="Enter fullscreen"></button></div></div>
     <div class="wrap"><div id="agrid"></div></div>
     <div class="arena-foot"><div id="arena-desc"></div><button class="btn pri nav" id="arena-go">Fight! ›</button></div>
   </section>
@@ -380,6 +399,7 @@ body.reduce-flash .hpb.crit .fill,body.reduce-flash .ultb.ready,body.reduce-flas
 
   <!-- PAUSE -->
   <section class="screen" id="s-pause" hidden>
+    <button class="fs-btn fs-corner nav" type="button" data-fs-btn aria-label="Enter fullscreen" title="Enter fullscreen"></button>
     <h2>PAUSED</h2><div class="menu-btns"><button class="btn pri nav" id="btn-resume">Resume</button><button class="btn nav" id="btn-moves">Move List</button><button class="btn nav" id="btn-restart">Restart Match</button><button class="btn nav" id="btn-quit2">Change Fighters</button><button class="btn nav" id="btn-quit">Quit to Menu</button></div>
     <div id="movelist"></div>
   </section>
@@ -4832,13 +4852,154 @@ function portraitCanvas(def, w, h, dpr) {
   return c;
 }
 
+const FS = (() => {
+  const SVG_ENTER = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const SVG_EXIT = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  const inFrame = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
+  const safeOrigin = (location.origin && location.origin !== 'null') ? location.origin : null;
+  const localSupported = () => {
+    const d = document, r = document.documentElement;
+    return !!(d.fullscreenEnabled ?? d.webkitFullscreenEnabled) && !!(r.requestFullscreen || r.webkitRequestFullscreen);
+  };
+  const localActive = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const isStandalone = () => !!(window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches)) || navigator.standalone === true;
+  let active = localActive(), supported = localSupported(), bridgeReady = false, toastT = 0, relayoutFn = null;
+
+  function lockLandscape() {
+    try {
+      const p = screen.orientation?.lock?.('landscape');
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (_) { }
+  }
+  function isTouchGameplay() {
+    const touch = document.body.classList.contains('touch-dev') || matchMedia('(pointer:coarse)').matches;
+    const playing = typeof UI !== 'undefined' && (UI.screen === 'play' || UI.screen === 'pause' || (Game.active && !Game.demo));
+    return touch && playing;
+  }
+  function showToast(kind) {
+    const box = document.getElementById('fs-toast'), msg = document.getElementById('fs-toast-msg');
+    if (!box || !msg) return;
+    if (isStandalone()) {
+      msg.textContent = 'Already running in bar-free fullscreen mode.';
+    } else if (kind === 'blocked') {
+      msg.textContent = 'Browser blocked fullscreen — tap again or add this app to your Home Screen.';
+    } else {
+      msg.textContent = 'Fullscreen unavailable here — tap Share → Add to Home Screen to hide the address bar.';
+    }
+    box.hidden = false;
+    clearTimeout(toastT);
+    toastT = setTimeout(() => { box.hidden = true; }, 6500);
+  }
+  function hideToast() {
+    clearTimeout(toastT);
+    const box = document.getElementById('fs-toast');
+    if (box) box.hidden = true;
+  }
+  function syncUI() {
+    const label = active ? 'Exit fullscreen' : 'Enter fullscreen';
+    document.querySelectorAll('[data-fs-btn]').forEach(btn => {
+      btn.innerHTML = active ? SVG_EXIT : SVG_ENTER;
+      btn.classList.toggle('on', active);
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.title = label;
+    });
+    const offBtn = document.getElementById('st-fs-off'), onBtn = document.getElementById('st-fs-on');
+    if (offBtn && onBtn) {
+      offBtn.classList.toggle('on', !active);
+      onBtn.classList.toggle('on', active);
+    }
+  }
+  function applyState(nextActive, nextSupported, extra) {
+    const prev = active;
+    active = !!nextActive;
+    if (typeof nextSupported === 'boolean') supported = nextSupported;
+    syncUI();
+    if (active) hideToast();
+    if (!prev && active && isTouchGameplay()) lockLandscape();
+    if (prev !== active) {
+      if (typeof Input !== 'undefined' && Input.reset) Input.reset();
+      if (relayoutFn) {
+        relayoutFn();
+        setTimeout(relayoutFn, 80);
+        setTimeout(relayoutFn, 240);
+      }
+    }
+    if (extra && extra.unsupported) showToast('unsupported');
+    else if (extra && extra.blocked) showToast('blocked');
+  }
+  function postToParent(action, lockLand) {
+    if (!inFrame || !window.parent) return false;
+    try {
+      window.parent.postMessage({ type: 'ec:fullscreen', action, lockLandscape: !!lockLand }, safeOrigin || '*');
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+  function toggle(action = 'toggle') {
+    const lockLand = isTouchGameplay();
+    if (inFrame && bridgeReady) {
+      postToParent(action, lockLand);
+      return;
+    }
+    const cur = localActive();
+    const wantEnter = action === 'enter' || (action === 'toggle' && !cur);
+    if (wantEnter) {
+      if (!localSupported()) { showToast('unsupported'); return; }
+      try {
+        const r = document.documentElement;
+        const p = typeof r.requestFullscreen === 'function' ? r.requestFullscreen() : (typeof r.webkitRequestFullscreen === 'function' ? r.webkitRequestFullscreen() : null);
+        if (p && typeof p.then === 'function') {
+          p.then(() => { if (lockLand) lockLandscape(); applyState(localActive(), localSupported()); }).catch(() => showToast('blocked'));
+        } else {
+          if (lockLand) lockLandscape();
+          applyState(localActive(), localSupported());
+        }
+      } catch (_) {
+        showToast('blocked');
+      }
+    } else if (cur) {
+      try {
+        const p = typeof document.exitFullscreen === 'function' ? document.exitFullscreen() : (typeof document.webkitExitFullscreen === 'function' ? document.webkitExitFullscreen() : null);
+        if (p && typeof p.then === 'function') p.then(() => applyState(localActive(), localSupported())).catch(() => applyState(localActive(), localSupported()));
+        else applyState(localActive(), localSupported());
+      } catch (_) { }
+    }
+  }
+  function init(onRelayout) {
+    relayoutFn = onRelayout;
+    const syncLocal = () => { if (!bridgeReady) applyState(localActive(), localSupported()); };
+    document.addEventListener('fullscreenchange', syncLocal);
+    document.addEventListener('webkitfullscreenchange', syncLocal);
+    window.addEventListener('message', e => {
+      if (e.source !== window.parent) return;
+      if (safeOrigin && e.origin !== safeOrigin) return;
+      if (!safeOrigin && e.origin !== 'null') return;
+      const d = e.data;
+      if (!d || typeof d !== 'object' || d.type !== 'ec:fullscreen-state') return;
+      bridgeReady = true;
+      applyState(!!d.active, typeof d.supported === 'boolean' ? d.supported : supported, d);
+    });
+    document.querySelectorAll('[data-fs-btn]').forEach(btn => {
+      btn.addEventListener('pointerdown', e => e.stopPropagation());
+      btn.addEventListener('click', e => { e.stopPropagation(); sfx('ui'); toggle('toggle'); });
+    });
+    const closeBtn = document.getElementById('fs-toast-close');
+    if (closeBtn) closeBtn.addEventListener('click', () => hideToast());
+    syncUI();
+    if (inFrame) postToParent('sync', false);
+  }
+  return { init, toggle, syncUI, get active() { return active; }, get supported() { return supported; } };
+})();
+
 const UI = {
   screen: 'menu', sel: { mode: 'cpu', stage: 0, p1: null, p2: null, arena: null }, last: null, dom: {}, hudCache: {}, ghost: [1, 1], prevCombo: [0, 0], previewT: [0, 0], previewDef: [null, null], previewRAF: 0, demoT: 0, started: false, flashT: 0, hoverIdx: 0, mlOpen: false, mlCtx: null, mlSide: 0, rotDismissed: false, lay: { s: 1, left: 0, top: 0, vw: 1280, vh: 720, portrait: false },
 
   init() {
     Settings.load();
     document.body.classList.toggle('reduce-flash', Settings.d.reduceFlash);
-    const D = this.dom; ['app', 'cv', 'hud', 'announce', 'banners', 'touch', 'pauseBtn', 'timer'].forEach(id => D[id] = document.getElementById(id));
+    const D = this.dom; ['app', 'cv', 'hud', 'announce', 'banners', 'touch', 'pauseBtn', 'fsBtn', 'timer'].forEach(id => D[id] = document.getElementById(id));
     D.rotToast = document.getElementById('rotate-toast'); D.rotClose = document.getElementById('rotate-close');
     Game.init(D.cv);
     this.buildHud(); this.buildSelect(); this.buildArena(); this.buildSettings(); this.buildControls(); this.refreshHint(); this.buildTouch();
@@ -4860,6 +5021,7 @@ const UI = {
     $('#res-again').onclick = () => { sfx('uiok'); this.beginMatch(); };
     $('#res-char').onclick = () => { sfx('uiok'); Game.endMatch(); this.openSelect(this.sel.mode); };
     $('#res-menu').onclick = () => { sfx('uiback'); this.quit(); };
+    D.pauseBtn.addEventListener('pointerdown', e => e.stopPropagation());
     D.pauseBtn.onclick = () => this.togglePause();
     if (D.rotClose) D.rotClose.onclick = () => { this.rotDismissed = true; this.updateTouch(); };
     Input.handlers.pause = () => this.onEsc();
@@ -4867,10 +5029,9 @@ const UI = {
     Input.handlers.canQueue = () => Game.active && !Game.paused && !Game.demo && !this.mlOpen && this.screen === 'play' && (Game.phase === 'fight' || (Game.phase === 'intro' && Game.phaseT >= (Game.first ? 3.8 : Game.train ? .2 : 1.05)));
     Input.init();
     const onRelayout = () => { this.layout(); this.updateTouch(); if (this.screen === 'select') this.drawPreviews(true); };
+    FS.init(onRelayout);
     addEventListener('resize', onRelayout);
     addEventListener('orientationchange', () => { onRelayout(); setTimeout(onRelayout, 200); });
-    document.addEventListener('fullscreenchange', () => { onRelayout(); setTimeout(onRelayout, 120); });
-    document.addEventListener('webkitfullscreenchange', () => { onRelayout(); setTimeout(onRelayout, 120); });
     if (window.visualViewport) window.visualViewport.addEventListener('resize', onRelayout);
     document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
     const first = () => {
@@ -4921,10 +5082,11 @@ const UI = {
     if (['settings', 'controls'].includes(this.screen)) return this.go('menu');
   },
   menuKeys(e) {
-    if (this.mlOpen || this.screen === 'play' || this.screen === 'versus') return;
+    if (this.mlOpen || this.screen === 'play' || this.screen === 'versus' || Input.capturing) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); sfx('ui'); FS.toggle('toggle'); return; }
     const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']; if (!keys.includes(e.code)) return;
     const sc = document.getElementById('s-' + this.screen); if (!sc) return;
-    if (e.target && e.target.tagName === 'INPUT') return;
     const items = Array.from(sc.querySelectorAll('.nav')).filter(n => !n.hidden && n.offsetParent !== null);
     if (!items.length) return;
     let i = items.indexOf(document.activeElement); const d = (e.code === 'ArrowLeft' || e.code === 'ArrowUp') ? -1 : 1;
@@ -4952,17 +5114,27 @@ const UI = {
     this.placeTopButtons();
   },
   placeTopButtons() {
-    const D = this.dom, { s, left, top, vh, portrait } = this.lay, ht = this.dom.hud && this.dom.hud.querySelector('.hud-top');
+    const D = this.dom, { s, left, top, vw, vh, portrait } = this.lay, ht = this.dom.hud && this.dom.hud.querySelector('.hud-top');
+    const inFight = this.screen === 'play' && Game.active && !Game.demo && !Game.paused;
+    const compactLand = this.touchOn && !portrait && vw < 640;
+    const showFs = inFight && !compactLand;
+    if (D.fsBtn) D.fsBtn.hidden = !showFs;
     if (portrait) {
       D.pauseBtn.style.top = (top + SH * s + 10) + 'px'; D.pauseBtn.style.left = 'auto'; D.pauseBtn.style.right = 'max(14px,env(safe-area-inset-right,0px))'; D.pauseBtn.style.transform = 'none';
+      if (D.fsBtn) { D.fsBtn.style.top = (top + SH * s + 10) + 'px'; D.fsBtn.style.left = 'auto'; D.fsBtn.style.right = 'calc(max(14px,env(safe-area-inset-right,0px)) + 52px)'; D.fsBtn.style.transform = 'none'; }
       if (D.rotToast) D.rotToast.style.top = Math.max(8, Math.min(vh - 56, top + SH * s + 62)) + 'px';
-      if (ht) ht.classList.remove('p-edge');
+      if (ht) { ht.classList.remove('p-edge', 'p-edge2'); }
     } else if (this.touchOn) {
       D.pauseBtn.style.top = 'max(8px,env(safe-area-inset-top,0px))'; D.pauseBtn.style.left = 'auto'; D.pauseBtn.style.right = 'max(10px,env(safe-area-inset-right,0px))'; D.pauseBtn.style.transform = 'none';
-      if (ht) ht.classList.toggle('p-edge', left < 60);
+      if (D.fsBtn) { D.fsBtn.style.top = 'max(8px,env(safe-area-inset-top,0px))'; D.fsBtn.style.left = 'auto'; D.fsBtn.style.right = 'calc(max(10px,env(safe-area-inset-right,0px)) + 52px)'; D.fsBtn.style.transform = 'none'; }
+      if (ht) {
+        ht.classList.toggle('p-edge', !showFs && left < 60);
+        ht.classList.toggle('p-edge2', showFs && left < 114);
+      }
     } else {
       D.pauseBtn.style.top = Math.max(6, top + 74 * s) + 'px'; D.pauseBtn.style.left = '50%'; D.pauseBtn.style.right = 'auto'; D.pauseBtn.style.transform = 'translateX(-50%)';
-      if (ht) ht.classList.remove('p-edge');
+      if (D.fsBtn) { D.fsBtn.style.top = Math.max(6, top + 74 * s) + 'px'; D.fsBtn.style.left = 'calc(50% + 52px)'; D.fsBtn.style.right = 'auto'; D.fsBtn.style.transform = 'translateX(-50%)'; }
+      if (ht) { ht.classList.remove('p-edge', 'p-edge2'); }
     }
   },
 
@@ -5364,6 +5536,10 @@ const UI = {
     seg('cine', 'Cinematic ultimates', [[true, 'ON'], [false, 'OFF']]);
     seg('hazards', 'Stage hazards', [[true, 'ON'], [false, 'OFF']]);
     seg('quality', 'Particle quality', [[0, 'LOW'], [1, 'MEDIUM'], [2, 'HIGH']]);
+    const fsRow = row('Fullscreen', '<button class="seg nav" id="st-fs-off" type="button">OFF</button><button class="seg nav" id="st-fs-on" type="button">ON</button>');
+    $('#st-fs-off', fsRow).onclick = () => { sfx('ui'); if (FS.active) FS.toggle('exit'); };
+    $('#st-fs-on', fsRow).onclick = () => { sfx('ui'); if (!FS.active) FS.toggle('enter'); };
+    FS.syncUI();
     seg('touch', 'Touch controls', [['auto', 'AUTO'], ['on', 'ON'], ['off', 'OFF']]);
     seg('touchPreset', 'Touch layout', [['default', 'DEFAULT'], ['compact', 'COMPACT'], ['spread', 'SPREAD']]);
     slider('touchScale', 'Touch button size', .7, 1.2, .05, true);
